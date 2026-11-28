@@ -12,16 +12,29 @@ public class TaxDeclaration implements Identifiable, Validatable {
     private BigDecimal declaredTax;
     private String status; 
     public TaxDeclaration(String id,TaxObligation ob,LocalDate filing,BigDecimal taxable,BigDecimal declared,String status){
-        this.declarationId=id; this.obligation=ob; this.filingDate=filing; this.taxableAmount=taxable; this.declaredTax=declared; this.status=status;
+        this.declarationId=id; 
+        this.obligation=ob; 
+        this.filingDate=filing; 
+        this.taxableAmount=taxable; 
+        this.declaredTax=declared; 
+        this.status=status;
     }
-    public String getId(){return declarationId;}
-    public String getDisplayName(){return "Declaration "+declarationId;}
-    public boolean isActive(){return !"REJECTED".equalsIgnoreCase(status);}
+    public String getId(){
+        return declarationId;
+    }
+    public String getDisplayName(){
+        return "Declaration "+declarationId;
+    }
+    public boolean isActive(){
+        return !"REJECTED".equalsIgnoreCase(status);
+    }
     public BigDecimal expectedTax(){
         if(obligation==null||obligation.getTaxType()==null) return BigDecimal.ZERO;
         return taxableAmount.multiply(obligation.getTaxType().getRate()).divide(new BigDecimal("100"),2,RoundingMode.HALF_UP);
     }
-    public boolean isLate(){ return filingDate!=null && obligation!=null && filingDate.isAfter(obligation.getDueDate()); }
+    public boolean isLate(){ 
+        return filingDate!=null && obligation!=null && filingDate.isAfter(obligation.getDueDate()); 
+    }
     public void validate() throws ValidationException {
         if(declarationId==null||declarationId.trim().isEmpty()) throw new ValidationException("Declaration ID required");
         if(obligation==null) throw new ValidationException("Obligation not found");
