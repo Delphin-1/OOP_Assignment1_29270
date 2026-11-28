@@ -10,7 +10,7 @@ public class TaxClearance implements Identifiable, Validatable {
     private RegisteredTaxPayer taxpayer;
     private LocalDate requestDate;
     private LocalDate expiryDate;
-    private String status; // REQUESTED, APPROVED, REJECTED
+    private String status; 
     private RevenueOfficer approvedBy;
 
     public TaxClearance(String clearanceId, RegisteredTaxPayer taxpayer, LocalDate requestDate, LocalDate expiryDate, String status, RevenueOfficer approvedBy) {
