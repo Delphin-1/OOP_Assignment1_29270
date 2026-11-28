@@ -10,7 +10,7 @@ public class TaxPayment implements Identifiable, Validatable {
     private String paymentReference;
     private BigDecimal amount;
     private LocalDate paymentDate;
-    private String paymentMethod; // CASH, BANK, MOMO, CARD
+    private String paymentMethod; 
 
     public TaxPayment(String paymentId, TaxAssessment assessment, String paymentReference, BigDecimal amount, LocalDate paymentDate, String paymentMethod) {
         this.paymentId = paymentId;
@@ -21,23 +21,53 @@ public class TaxPayment implements Identifiable, Validatable {
         this.paymentMethod = paymentMethod;
     }
 
-    public String getId() { return paymentId; }
-    public String getDisplayName() { return paymentId + " - Ref: " + paymentReference; }
-    public boolean isActive() { return true; }
+    public String getId() { 
+        return paymentId; 
+    }
+    public String getDisplayName() { 
+        return paymentId + " - Ref: " + paymentReference; 
+    }
+    public boolean isActive() { 
+        return true; 
+    }
 
-    public String getPaymentId() { return paymentId; }
-    public TaxAssessment getAssessment() { return assessment; }
-    public String getPaymentReference() { return paymentReference; }
-    public BigDecimal getAmount() { return amount; }
-    public LocalDate getPaymentDate() { return paymentDate; }
-    public String getPaymentMethod() { return paymentMethod; }
+    public String getPaymentId() { 
+        return paymentId; 
+    }
+    public TaxAssessment getAssessment() { 
+        return assessment; 
+    }
+    public String getPaymentReference() { 
+        return paymentReference; 
+    }
+    public BigDecimal getAmount() { 
+        return amount; 
+    }
+    public LocalDate getPaymentDate() { 
+        return paymentDate; 
+    }
+    public String getPaymentMethod() { 
+        return paymentMethod; 
+    }
 
-    public void setPaymentId(String v) { this.paymentId = v; }
-    public void setAssessment(TaxAssessment v) { this.assessment = v; }
-    public void setPaymentReference(String v) { this.paymentReference = v; }
-    public void setAmount(BigDecimal v) { this.amount = v; }
-    public void setPaymentDate(LocalDate v) { this.paymentDate = v; }
-    public void setPaymentMethod(String v) { this.paymentMethod = v; }
+    public void setPaymentId(String paymentId) { 
+        this.paymentId = paymentId; 
+    }
+    public void setAssessment(TaxAssessment assessment) { 
+        this.assessment = assessment; 
+    }
+    public void setPaymentReference(String paymentReference) { 
+        this.paymentReference = paymentReference; 
+    }
+    public void setAmount(BigDecimal amount) { 
+        this.amount = amount; 
+    }
+    public void setPaymentDate(LocalDate paymentDate) {
+        this.paymentDate = paymentDate; 
+    }
+    public void setPaymentMethod(String paymentMethod) { 
+        this.paymentMethod = paymentMethod; 
+    }
 
     public void validate() throws ValidationException, OverpaymentException {
         if (paymentId == null || paymentId.trim().isEmpty())
@@ -62,5 +92,7 @@ public class TaxPayment implements Identifiable, Validatable {
         System.out.println("Payment: " + paymentId + "\nAssessment: " + assessment.getAssessmentId() + "\nRef: " + paymentReference);
         System.out.println("Amount: " + amount + "\nDate: " + paymentDate + "\nMethod: " + paymentMethod);
     }
-    public String getSummary() { return paymentId + " - " + paymentReference + " - " + amount; }
+    public String getSummary() { 
+        return paymentId + " - " + paymentReference + " - " + amount; 
+    }
 }
