@@ -11,8 +11,13 @@ public class RevenueOfficer extends TaxParty {
     private boolean active;
     public RevenueOfficer(String partyId,String fn,String ln,String em,String ph,LocalDate dob,
         String staff,String dept,String role,LocalDate hire,BigDecimal limit,boolean active){
-        super(partyId,fn,ln,em,ph,dob); this.staffNumber=staff; this.department=dept; this.role=role;
-        this.hireDate=hire; this.approvalLimit=limit; this.active=active;
+        super(partyId,fn,ln,em,ph,dob); 
+        this.staffNumber=staff; 
+        this.department=dept; 
+        this.role=role;
+        this.hireDate=hire; 
+        this.approvalLimit=limit; 
+        this.active=active;
     }
     public String getStaffNumber(){
         return staffNumber;
