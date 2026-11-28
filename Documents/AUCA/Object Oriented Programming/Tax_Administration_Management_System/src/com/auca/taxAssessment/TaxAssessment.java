@@ -11,7 +11,7 @@ public class TaxAssessment implements Identifiable, Validatable {
     private BigDecimal assessedTax;
     private BigDecimal adjustmentAmount;
     private LocalDate assessmentDate;
-    private String status; // DRAFT, CONFIRMED, CANCELLED
+    private String status; 
 
     public TaxAssessment(String assessmentId, TaxDeclaration declaration, BigDecimal assessedTax, BigDecimal adjustmentAmount, LocalDate assessmentDate, String status) {
         this.assessmentId = assessmentId;
