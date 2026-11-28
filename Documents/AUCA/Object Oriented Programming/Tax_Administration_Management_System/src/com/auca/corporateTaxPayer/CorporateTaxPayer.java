@@ -4,14 +4,22 @@ import com.auca.exceptions.ValidationException;
 import java.time.LocalDate; 
 import java.math.BigDecimal;
 public class CorporateTaxPayer extends RegisteredTaxPayer {
-    private String companyRegistrationNo; private String legalName; private LocalDate incorporationDate;
-    private String businessSector; private String authorizedRepresentative; private BigDecimal annualTurnover;
+    private String companyRegistrationNo; 
+    private String legalName; 
+    private LocalDate incorporationDate;
+    private String businessSector; 
+    private String authorizedRepresentative; 
+    private BigDecimal annualTurnover;
     public CorporateTaxPayer(String partyId,String fn,String ln,String em,String ph,LocalDate dob,
         String tin,LocalDate reg,String st,String dis,String sec,String off,
         String compNo,String legal,LocalDate incorp,String sector,String rep,BigDecimal turn) {
         super(partyId,fn,ln,em,ph,dob,tin,reg,st,dis,sec,off);
-        this.companyRegistrationNo=compNo; this.legalName=legal; this.incorporationDate=incorp;
-        this.businessSector=sector; this.authorizedRepresentative=rep; this.annualTurnover=turn;
+        this.companyRegistrationNo=compNo; 
+        this.legalName=legal; 
+        this.incorporationDate=incorp;
+        this.businessSector=sector; 
+        this.authorizedRepresentative=rep; 
+        this.annualTurnover=turn;
     }
     public String getCompanyRegistrationNo(){
         return companyRegistrationNo;
