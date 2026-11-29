@@ -11,7 +11,7 @@ public class TaxRefund implements Identifiable, Validatable {
     private TaxAssessment assessment;
     private BigDecimal requestedAmount;
     private LocalDate requestDate;
-    private String status; // REQUESTED, APPROVED, REJECTED
+    private String status; 
 
     public TaxRefund(String refundId, RegisteredTaxPayer taxpayer, TaxAssessment assessment, BigDecimal requestedAmount, LocalDate requestDate, String status) {
         this.refundId = refundId;
@@ -26,19 +26,43 @@ public class TaxRefund implements Identifiable, Validatable {
     public String getDisplayName() { return refundId + " - " + taxpayer.getDisplayName(); }
     public boolean isActive() { return "REQUESTED".equalsIgnoreCase(status) || "APPROVED".equalsIgnoreCase(status); }
 
-    public String getRefundId() { return refundId; }
-    public RegisteredTaxPayer getTaxpayer() { return taxpayer; }
-    public TaxAssessment getAssessment() { return assessment; }
-    public BigDecimal getRequestedAmount() { return requestedAmount; }
-    public LocalDate getRequestDate() { return requestDate; }
-    public String getStatus() { return status; }
+    public String getRefundId() { 
+        return refundId; 
+    }
+    public RegisteredTaxPayer getTaxpayer() { 
+        return taxpayer; 
+    }
+    public TaxAssessment getAssessment() { 
+        return assessment; 
+    }
+    public BigDecimal getRequestedAmount() { 
+        return requestedAmount; 
+    }
+    public LocalDate getRequestDate() { 
+        return requestDate; 
+    }
+    public String getStatus() { 
+        return status; 
+    }
 
-    public void setRefundId(String v) { this.refundId = v; }
-    public void setTaxpayer(RegisteredTaxPayer v) { this.taxpayer = v; }
-    public void setAssessment(TaxAssessment v) { this.assessment = v; }
-    public void setRequestedAmount(BigDecimal v) { this.requestedAmount = v; }
-    public void setRequestDate(LocalDate v) { this.requestDate = v; }
-    public void setStatus(String v) { this.status = v; }
+    public void setRefundId(String refundId) { 
+        this.refundId = refundId; 
+    }
+    public void setTaxpayer(RegisteredTaxPayer taxpayer) { 
+        this.taxpayer = taxpayer; 
+    }
+    public void setAssessment(TaxAssessment assessment) { 
+        this.assessment = assessment; 
+    }
+    public void setRequestedAmount(BigDecimal requestedAmount) { 
+        this.requestedAmount = requestedAmount; 
+    }
+    public void setRequestDate(LocalDate requestDate) { 
+        this.requestDate = requestDate; 
+    }
+    public void setStatus(String status) { 
+        this.status = status; 
+    }
 
     public void approve(com.auca.revenueOfficer.RevenueOfficer officer, BigDecimal overpayment) throws UnauthorizedApprovalException, OverpaymentException {
         if (officer == null || !officer.isActive())
