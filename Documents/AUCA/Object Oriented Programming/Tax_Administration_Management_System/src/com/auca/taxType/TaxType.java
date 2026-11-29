@@ -10,7 +10,12 @@ public class TaxType implements Identifiable, Validatable {
     private String filingFrequency;
     private boolean active;
     public TaxType(String id,String code,String name,BigDecimal rate,String freq,boolean active){
-        this.taxTypeId=id; this.taxCode=code; this.taxName=name; this.rate=rate; this.filingFrequency=freq; this.active=active;
+        this.taxTypeId=id; 
+        this.taxCode=code; 
+        this.taxName=name; 
+        this.rate=rate; 
+        this.filingFrequency=freq; 
+        this.active=active;
     }
     public String getId(){
         return taxTypeId;
